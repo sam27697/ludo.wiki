@@ -68,6 +68,19 @@ Read `digest` as eight big-endian 32-bit numbers. Take the first number `u` with
 - Player seeds alone are not enough: the rolls could not be revealed one at a time during play.
 - Together: the server is locked in before the seeds arrive, and the seeds arrive before play.
 
+## Computer seats
+
+A computer seat is played by the server, so it gets the same scrutiny as any seat, and more:
+
+- Its seed is always drawn by the server (`origin: "server"`), and the page marks it as a computer.
+- Its dice come from the same chain, the same `k` counter and the same HMAC as everyone else's. There is no separate dice path for computers.
+- It chooses a move by ranking the legal moves on the board as it stands. It never reads the chain, a seed, or a roll that has not happened yet.
+- It waits a short, random pause before acting, like a person would, and it only acts while at least one human is connected.
+
+## Your own face shows instantly
+
+To make the die feel instant, at the start of **your** roll the server sends **your own app only** the face you are about to roll, without its secret. Nobody else's device gets it, and computer seats get nothing. This does not weaken the scheme: the face was already fixed by the chain and your roll number, so knowing it a moment early lets you change nothing. The secret `s[k]` is still published only with the roll, to everyone.
+
 ## How it is tested
 
 The test vectors in [packages/fair_dice/test/vectors.json](https://github.com/sam27697/ludo/blob/main/packages/fair_dice/test/vectors.json) were produced by two independent implementations, one in Dart and one in Python, written from the specification and agreeing byte for byte. Any implementation that does not reproduce them is wrong. Uniformity was measured over 2.4 million draws in 20 trials and matched what a fair die gives.
