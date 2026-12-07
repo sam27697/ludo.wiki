@@ -13,7 +13,13 @@ No. The server publishes its fingerprint (`chain_commit`) when the room is creat
 Yes. The server gave your seat a seed and marked it `origin: "server"`. Every roll is still checkable, but your seat added no randomness of its own. The app and the verification page show which seats did.
 
 **Can I see the next roll in advance?**
-No. The secret for roll `k` is published only in the same message as roll `k`, and it says nothing about roll `k+1`.
+Not anyone else's. Your own app gets your face a moment before you tap, so the die shows instantly, but that face was already fixed and you cannot change it. The secret for roll `k` is published only with roll `k`, and it says nothing about roll `k+1`. See [[How fairness works#your-own-face-shows-instantly]].
+
+**Can a computer seat cheat?**
+No. Its dice come from the same chain as everyone's, its seed is drawn by the server and marked as such, and it picks moves from the board alone. It never sees the chain, a seed or a future roll. See [[How fairness works#computer-seats]].
+
+**Are games with strangers verifiable too?**
+Yes. A game found with *find a game* is an ordinary room, and every roll in it is verifiable in the same way.
 
 **How long can I check a game?**
 The record at `https://provefair.app/v/<game_id>` is kept for 90 days after the game ends.
