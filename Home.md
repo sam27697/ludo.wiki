@@ -1,6 +1,6 @@
 # Ludo
 
-Online Ludo for Android, in English and Arabic. Friends play together in private rooms joined by a short code or a link.
+Online Ludo for Android, in English and Arabic, for 2 to 4 players. Play friends in a private room joined by a short code or a link, get matched into an open room with other players, or play the computer.
 
 This repository is public for one reason: so that anyone can check that **every dice roll is verifiable**. The server commits to all the rolls of a game before it starts, the players add their own randomness, and each roll can be recomputed by hand after it happens.
 
