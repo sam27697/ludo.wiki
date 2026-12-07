@@ -38,6 +38,8 @@ This also makes every game replayable from its list of moves alone.
 ## Rooms and seats
 
 - A room has a short code (6 characters, no look-alike letters such as `0`, `O`, `1`, `I`) and a link `/r/<CODE>` that opens the app. Knowing the code is how a friend joins.
+- A host may make a room **open**. A player who taps *find a game* (`find_game`) is seated in the oldest open room with a free seat, or waits in line until one appears. A private room never takes strangers.
+- **Computer seats** are seats the server plays. A player can start a game against them at once (`play_computer`), or the host of an open room that has waited a minute can fill its free seats with them (`fill_computer`). A room with a computer seat is never matched with strangers. See [[How fairness works#computer-seats]].
 - Each seat has a long secret seat token, kept only by that player's app. It is the only way to reclaim the seat after a disconnect.
 - A player who loses signal rejoins the same seat and finds the game where they left it. While they are away, the turn timer plays for them.
 
@@ -46,6 +48,8 @@ Lifecycle: `LOBBY -> PLAYING -> FINISHED`, then the room is cleared from memory.
 ## What is stored
 
 Game state lives in memory and is cleared when the room closes. For fairness, the server keeps one verification record per finished game: the fingerprint, the seeds, the rolls and their reveals, the outcome and the finish time. Seat numbers only, no names, no room codes, no IP addresses. See [docs/VERIFY.md](https://github.com/sam27697/ludo/blob/main/docs/VERIFY.md).
+
+Playing never needs an account. Signing in with Google is optional, and the server never stores the email address.
 
 ## Checking the code yourself
 
