@@ -12,7 +12,7 @@ https://provefair.app/v/<game_id>
 
 The page lists the fingerprint (`chain_commit`), every player's seed and where it came from, and every roll with its secret (`reveal`) and face. Your browser checks each roll and fills in the *chain* and *die* columns. The summary line at the top says whether every roll passed.
 
-Records are kept for **90 days** after the game ends. Pages show seat colours only: no names, no room codes, no IP addresses.
+Records are kept for **90 days** after the game ends. Pages show seat colours only: no names, no room codes, no IP addresses. A computer seat is marked *computer*, and its seed is always marked as drawn by the server.
 
 ## Option 2: the Python checker (do not trust the page)
 
